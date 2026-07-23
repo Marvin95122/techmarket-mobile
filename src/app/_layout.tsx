@@ -1,18 +1,79 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from 'expo-router';
-import * as SplashScreen from 'expo-splash-screen';
-import { useColorScheme } from 'react-native';
+import { Stack } from "expo-router";
+import { StatusBar } from "expo-status-bar";
 
-import { AnimatedSplashOverlay } from '@/components/animated-icon';
-import AppTabs from '@/components/app-tabs';
+import { AuthProvider } from "../context/AuthContext";
+import { colors } from "../theme/colors";
 
-SplashScreen.preventAutoHideAsync();
-
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
+export default function RootLayout() {
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <AnimatedSplashOverlay />
-      <AppTabs />
-    </ThemeProvider>
+    <AuthProvider>
+      <StatusBar style="dark" />
+
+      <Stack
+        screenOptions={{
+          headerStyle: {
+            backgroundColor: colors.surface,
+          },
+          headerTintColor: colors.text,
+          headerTitleStyle: {
+            fontWeight: "800",
+          },
+          headerShadowVisible: false,
+          contentStyle: {
+            backgroundColor: colors.background,
+          },
+          animation: "slide_from_right",
+        }}
+      >
+        <Stack.Screen name="index" options={{ headerShown: false }} />
+        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+        <Stack.Screen name="(auth)" options={{ headerShown: false }} />
+
+        <Stack.Screen
+          name="articulo/[id]"
+          options={{ title: "Detalle del producto" }}
+        />
+
+        <Stack.Screen
+          name="categoria/[id]"
+          options={{ title: "Productos por categoría" }}
+        />
+
+        <Stack.Screen
+          name="compra/[id]"
+          options={{ title: "Detalle de compra" }}
+        />
+
+        <Stack.Screen
+          name="checkout"
+          options={{ title: "Seleccionar pago" }}
+        />
+
+        <Stack.Screen
+          name="resena/[articulo_id]"
+          options={{ title: "Reseñar producto" }}
+        />
+
+        <Stack.Screen
+          name="ia/index"
+          options={{ title: "Asistente inteligente" }}
+        />
+
+        <Stack.Screen
+          name="ia/chat"
+          options={{ title: "Chat de productos" }}
+        />
+
+        <Stack.Screen
+          name="ia/recomendaciones"
+          options={{ title: "Recomendaciones" }}
+        />
+
+        <Stack.Screen
+          name="ia/historial"
+          options={{ title: "Historial de IA" }}
+        />
+      </Stack>
+    </AuthProvider>
   );
 }
